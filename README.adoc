@@ -1,0 +1,135 @@
+= Sudoku App
+:toc: macro
+:toc-title: Table of Contents
+:icons: font
+:source-highlighter: rouge
+
+A minimalist open-source Sudoku game built with Flutter.
+
+toc::[]
+
+== Features
+
+* Sudoku generator with 3 difficulty levels (Easy, Medium, Hard)
+* Conflict highlighting (row, column, box)
+* Notes with automatic removal of related candidates
+* Undo/Redo
+* Pausable timer (board is hidden while paused)
+* Auto-save and resume
+* Statistics: games solved, best/average time per difficulty, daily streak
+* Dark/Light/System theme
+* Multilingual (DE, EN, ES, FR, ZH, PT)
+
+== Tech Stack
+
+[cols="1,3"]
+|===
+| Framework | Flutter (Dart), Material Design 3
+| State Management | Provider
+| Database | SQLite (sqflite / sqflite_common_ffi)
+| Settings | SharedPreferences
+| Tracking | None
+|===
+
+== Prerequisites
+
+* Flutter SDK (>= 3.1.0)
+* Android Studio or VS Code with Flutter plugin
+* For Windows builds: Visual Studio with C++ Desktop workload
+* For Android builds: Android SDK
+
+== Project Structure
+
+[source]
+----
+lib/
+├── main.dart
+├── models/       # Data models (Difficulty, SudokuCell, Move, GameStatistics)
+├── services/     # Business logic (Generator, DB, GameService, ThemeService, Localization)
+├── screens/      # Screens (Home, Game, Statistics)
+└── widgets/      # UI components (Grid, Cell, NumberPad, Timer)
+----
+
+== Development
+
+=== Run the App
+
+[source,bash]
+----
+flutter run -d windows
+flutter run -d android
+----
+
+=== Build the App
+
+[source,bash]
+----
+flutter build windows
+flutter build apk
+----
+
+=== Taskfile
+
+This project uses https://taskfile.dev[Taskfile] as a task runner. Available tasks:
+
+[source,bash]
+----
+task --list    # List all available tasks
+task build     # Build the app
+task ci        # Run CI pipeline locally
+----
+
+== Supported Platforms
+
+Currently supported platforms:
+
+* **Windows** — `windows/` directory
+* **Android** — `android/` directory
+
+=== Restoring Removed Platforms
+
+The following platforms were removed as they are not needed.
+They can be restored at any time using `flutter create`:
+
+[cols="1,2"]
+|===
+| Platform | Command
+
+| iOS
+| `flutter create --platforms=ios .`
+
+| macOS
+| `flutter create --platforms=macos .`
+
+| Linux
+| `flutter create --platforms=linux .`
+
+| Web
+| `flutter create --platforms=web .`
+|===
+
+Multiple platforms at once:
+
+[source,bash]
+----
+flutter create --platforms=ios,macos,linux,web .
+----
+
+NOTE: After restoring, platform-specific settings (app name, icons, permissions) may need to be reconfigured.
+
+== Author
+
+Wiktor Surala
+
+== License
+
+Copyright (C) 2025 Wiktor Surala
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the https://www.gnu.org/licenses/gpl-3.0.html[GNU General Public License v3.0].
+
+This program is distributed in the hope that it will be useful, but
+**without any warranty** — without even the implied warranty of merchantability
+or fitness for a particular purpose.
+
+See the `LICENCE` file for the full license text.

@@ -1,0 +1,47 @@
+# ─── Dot-Directories ───────────────────────────────────────
+.claude/
+.dart_tool/
+.idea/
+.pub-cache/
+.pub/
+
+# ─── Flutter / Dart ────────────────────────────────────────
+.flutter-plugins-dependencies
+.metadata
+**/doc/api/
+/build/
+/coverage/
+
+# ─── Android ───────────────────────────────────────────────
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/.gradle/
+/android/.kotlin/
+/android/local.properties
+
+# ─── Windows ───────────────────────────────────────────────
+/windows/flutter/ephemeral/
+
+# ─── IDE ───────────────────────────────────────────────────
+*.iml
+*.ipr
+*.iws
+#.vscode/
+nul
+
+# ─── OS ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Misc ──────────────────────────────────────────────────
+*.class
+*.log
+*.pyc
+*.swp
+.svn/
+
+# ─── Symbolication / Obfuscation ──────────────────────────
+app.*.symbols
+app.*.map.json

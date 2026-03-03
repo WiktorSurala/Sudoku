@@ -1,0 +1,114 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  FLUTTER: flutter
+
+tasks:
+  # ─── Development ───────────────────────────────────────────
+
+  run:
+    desc: App im Debug-Modus starten
+    cmd: '{{.FLUTTER}} run'
+
+  hot-restart:
+    desc: App mit Hot-Restart starten
+    cmd: '{{.FLUTTER}} run --hot'
+
+  # ─── Build ─────────────────────────────────────────────────
+
+  build:
+    desc: Release-APK bauen
+    cmd: '{{.FLUTTER}} build apk --release'
+
+  build:appbundle:
+    desc: Release App Bundle (AAB) für Play Store bauen
+    cmd: '{{.FLUTTER}} build appbundle --release'
+
+  install:
+    desc: Release-APK auf verbundenem Gerät installieren
+    deps: [build]
+    cmd: '{{.FLUTTER}} install --release'
+
+  # ─── Code Quality ──────────────────────────────────────────
+
+  analyze:
+    desc: Dart-Code analysieren (Lints + Warnings)
+    cmd: '{{.FLUTTER}} analyze'
+
+  format:
+    desc: Dart-Code formatieren
+    cmd: '{{.FLUTTER}} dart format lib/'
+
+  format:check:
+    desc: Format-Check ohne Änderungen
+    cmd: '{{.FLUTTER}} dart format --set-exit-if-changed lib/'
+
+  # ─── Testing ───────────────────────────────────────────────
+
+  test:
+    desc: Alle Tests ausführen
+    cmd: '{{.FLUTTER}} test'
+
+  test:coverage:
+    desc: Tests mit Coverage-Report ausführen
+    cmd: '{{.FLUTTER}} test --coverage'
+
+  # ─── Dependencies ──────────────────────────────────────────
+
+  deps:
+    desc: Flutter-Dependencies installieren
+    cmd: '{{.FLUTTER}} pub get'
+
+  deps:upgrade:
+    desc: Dependencies auf neueste Versionen upgraden
+    cmd: '{{.FLUTTER}} pub upgrade'
+
+  deps:outdated:
+    desc: Veraltete Dependencies anzeigen
+    cmd: '{{.FLUTTER}} pub outdated'
+
+  # ─── Icons ─────────────────────────────────────────────────
+
+  icons:
+    desc: App-Icons generieren (flutter_launcher_icons)
+    cmd: '{{.FLUTTER}} pub run flutter_launcher_icons'
+
+  # ─── Clean ─────────────────────────────────────────────────
+
+  clean:
+    desc: Build-Artefakte löschen
+    cmd: '{{.FLUTTER}} clean'
+
+  clean:full:
+    desc: Vollständig aufräumen (clean + pub get)
+    cmds:
+      - '{{.FLUTTER}} clean'
+      - '{{.FLUTTER}} pub get'
+
+  # ─── Info ──────────────────────────────────────────────────
+
+  doctor:
+    desc: Flutter-Umgebung diagnostizieren
+    cmd: '{{.FLUTTER}} doctor -v'
+
+  devices:
+    desc: Verbundene Geräte anzeigen
+    cmd: '{{.FLUTTER}} devices'
+
+  # ─── Composed Tasks ────────────────────────────────────────
+
+  ci:
+    desc: CI-Pipeline lokal ausführen (format-check + analyze + test)
+    cmds:
+      - task: format:check
+      - task: analyze
+      - task: test
+
+  release:
+    desc: Vollständiger Release-Build (clean + deps + analyze + build)
+    cmds:
+      - task: clean:full
+      - task: analyze
+      - task: build
